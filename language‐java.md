@@ -8,6 +8,8 @@ In this library, I want to make the things as simple as possible. To compile and
 - `rootDir`: The directory that is for generating classpath or any other compiling resources.
 - `projectDir`: The directory containing java codes inside `src/main/java`.
 
+Currently, you need to create the directories by yourself and put jar files e.g. `android.jar` manually. These are planned to be made through `JavaProject`, stay tuned.
+
 ## Compiler
 
 I highly recommend you that when compiling the java codes, you are advised to compile in **background task** i.e. `Dispatchers.IO` from Kotlin coroutine. As the compilation requires fetching the available classes and reflection, which are likely to freeze the application if they are done through a main thread.
