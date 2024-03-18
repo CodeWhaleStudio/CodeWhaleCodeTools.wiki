@@ -1,9 +1,9 @@
 When you attempt to use this library, please make sure you have imported Android Tools R8 dependency. 
 
-### Special Thanks
+## Special Thanks
 - [nb-javac-android](https://github.com/AndroidIDEOfficial/nb-javac-android): the core of compiling java codes with `javac` compiler on Android. Although this is currently marked as "archived", it is still usable and it just had been migrating to the another project.
 
-### Notes
+## Compiler
 
 In this library, I want to make the things as simple as possible. To compile the java codes, you have to declare a project of `JavaProject`. With this project, you can declare two directories for the compilation task.
 
@@ -15,8 +15,6 @@ After that, I highly recommend you that when compiling the java codes, you are a
 To get the compilation result, you can simply use the `compile()` function of `JavaCompiler`, which returns the data of `JavaCompilationResult`, there is `output` property available for the compilation result. You can also print the errors (if there's any), you can print the stack trace via the `error` property.
 
 By default, the `JavaCompiler` will choose `Main.java` to compile, but if you want to compile other classes. You can specify it through adjusting the `JavaCompileOption`'s `className` property.
-
-### Sample
 
 ```kotlin
 val project = JavaProject(
@@ -47,4 +45,23 @@ Column {
         Text(text = error.stackTraceToString())
     }
 }
+```
+
+### Diagnostics
+
+If you are using sora-editor, you can add diagnostic problem marker for Java language. Declare a `JavaAnalyzer` and bind it into editor.
+
+**Note:** The following action will save the file when editing content so as to keep the diagnostic to be detected.
+
+```kotlin
+val analyzer = JavaAnalyzer(
+    project = project,
+    file = file // the current file opened,
+    diagnosticDetail = { diagnostic ->
+        DiagnosticDetail(
+            briefMessage = diagnostic.getMessage(Locale.getDefault())
+        )
+    }
+)
+editor.addJavaDiagnosticsMarker(analyzer)
 ```
