@@ -7,7 +7,7 @@ When you attempt to use this library, please make sure you have imported Android
 
 In this library, I want to make the things as simple as possible. To compile the java codes, you have to declare a project of `JavaProject`. With this project, you can declare two directories for the compilation task.
 
-- `envDir`: The directory that is for generating classpath or any other compiling resources.
+- `rootDir`: The directory that is for generating classpath or any other compiling resources.
 - `projectDir`: The directory containing java codes inside `src/main/java`.
 
 After that, I highly recommend you that when compiling the java codes, you are advised to compile in **background task** i.e. `Dispatchers.IO` from Kotlin coroutine. As the compilation requires fetching the available classes and reflection, which are likely to freeze the application if they are done through a main thread.
